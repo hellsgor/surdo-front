@@ -10,7 +10,9 @@ const COOKIE_NAME = 'cookie_consent';
 const COOKIE_MAX_AGE = 60 * 60 * 24 * 30;
 
 function hasConsent(): boolean {
-  return document.cookie.split(';').some((c) => c.trim().startsWith(`${COOKIE_NAME}=`));
+  return document.cookie
+    .split(';')
+    .some((c) => c.trim().startsWith(`${COOKIE_NAME}=`));
 }
 
 function setConsent() {
@@ -34,11 +36,20 @@ export function CookieBanner() {
   if (!open) return null;
 
   return (
-    <div role="region" aria-label="Согласие на использование cookie" className={styles.banner}>
+    <div
+      role="region"
+      aria-label="Согласие на использование cookie"
+      className={styles.banner}
+    >
       <p className={styles.text}>
         Мы используем файлы cookie, чтобы сайт работал корректно.
       </p>
-      <Button variant="primary" size="sm" onClick={handleAccept} className={styles.button}>
+      <Button
+        variant="primary"
+        size="sm"
+        onClick={handleAccept}
+        className={styles.button}
+      >
         Хорошо
       </Button>
     </div>

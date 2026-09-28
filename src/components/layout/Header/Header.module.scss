@@ -140,9 +140,16 @@
 }
 
 .navItem:hover .dropdown,
-.navItem:focus-within .dropdown {
+.navItem:has(:focus-visible) .dropdown {
   pointer-events: auto;
   opacity: 1;
+}
+
+// Скрытый хедер уезжает вверх, а dropdown торчит из-под него — гасим явно
+.hidden .navItem .dropdown {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
 }
 
 ul.dropdownList {
