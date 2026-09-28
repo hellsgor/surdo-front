@@ -17,6 +17,7 @@ export function Section({
 }) {
   return (
     <section
+      id={sectionName}
       className={clsx(styles.section, className)}
       data-section-name={sectionName}
     >

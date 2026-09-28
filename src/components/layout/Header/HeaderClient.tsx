@@ -28,6 +28,17 @@ function useScrollVisibility(): boolean {
   return visible;
 }
 
+type ScrollTarget = number | HTMLElement | null;
+
+// Куда прокрутить после закрытия меню при клике по ссылке.
+// Пока body зафиксирован, браузер и Next не могут доскроллить к якорю сами,
+// а откат к старой позиции его отменяет
+function getLinkScrollTarget(link: HTMLAnchorElement): ScrollTarget {
+  if (link.pathname !== window.location.pathname) return null;
+  if (!link.hash) return 0;
+  return document.getElementById(decodeURIComponent(link.hash.slice(1)));
+}
+
 type Props = {
   children: React.ReactNode;
   mobileMenuNav: React.ReactNode;
@@ -47,11 +58,18 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
     document.body.style.width = '100%';
   };
 
-  const unlockScroll = () => {
+  // По умолчанию возвращаем прежнюю позицию; при переходе по ссылке
+  // передаём null (страница сменится) или свою цель прокрутки
+  const unlockScroll = (target: ScrollTarget = scrollY.current) => {
     document.body.style.position = '';
     document.body.style.top = '';
     document.body.style.width = '';
-    window.scrollTo(0, scrollY.current);
+    if (target === null) return;
+    if (typeof target === 'number') {
+      window.scrollTo(0, target);
+    } else {
+      target.scrollIntoView();
+    }
   };
 
   useEffect(() => {
@@ -76,7 +94,7 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
     dialog.focus();
   };
 
-  const closeMenu = () => {
+  const closeMenu = (target?: ScrollTarget) => {
     const dialog = dialogRef.current;
     if (!dialog || isClosing.current) return;
     isClosing.current = true;
@@ -85,7 +103,7 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
       dialog.close();
       dialog.classList.remove(styles.mobileDialogClosing);
       isClosing.current = false;
-      unlockScroll();
+      unlockScroll(target);
       openerRef.current?.blur();
     };
     dialog.addEventListener('animationend', onEnd, { once: true });
@@ -96,8 +114,9 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
       closeMenu();
       return;
     }
-    if ((e.target as HTMLElement).tagName === 'A') {
-      closeMenu();
+    const link = (e.target as HTMLElement).closest('a');
+    if (link) {
+      closeMenu(getLinkScrollTarget(link));
     }
   };
 
@@ -130,7 +149,7 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
       >
         <button
           className={styles.closeButton}
-          onClick={closeMenu}
+          onClick={() => closeMenu()}
           aria-label="Закрыть меню"
         >
           <Icon name="close" size={24} />

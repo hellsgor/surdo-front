@@ -36,7 +36,11 @@ export default async function RootLayout({
   const { globalData } = await getGlobalData();
 
   return (
-    <html lang="ru" className={`${marmelad.variable} ${ptSans.variable}`}>
+    <html
+      lang="ru"
+      data-scroll-behavior="smooth"
+      className={`${marmelad.variable} ${ptSans.variable}`}
+    >
       <body>
         <IconsSprite />
         <ModalProvider>

@@ -3,4 +3,9 @@
 .section {
   position: relative;
   @include fluid(padding-block, 80, 40);
+
+  // Высота sticky-хедера: при переходе по якорю вверх он виден и перекрыл бы начало секции
+  @include m-only {
+    scroll-margin-top: 64px;
+  }
 }
