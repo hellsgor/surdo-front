@@ -4,6 +4,7 @@ import type { Review } from '@/types/components/Review';
 import type { MainPageQuery } from '../generated/graphql';
 import { mapIcon } from './mapIcon';
 import { mapImage } from './mapImage';
+import { mapVideo } from './mapVideo';
 
 export type MainPageRaw = NonNullable<MainPageQuery['homePage']>;
 export type ReviewsRaw = NonNullable<
@@ -110,6 +111,7 @@ export function mapMainPageData(
           question: node.question,
           answer: node.answer,
         })) ?? [],
+      video: mapVideo(raw.faq?.video ?? null),
     },
   };
 }

@@ -1,0 +1,70 @@
+@use '../../../scss/functions' as *;
+@use '../../../scss/mixins' as *;
+
+// Список + видео умещаются в два столбца уже с этой ширины — уже, чем
+// общий $br-desk (1440), поэтому брейкпоинт локальный для секции.
+$two-col-breakpoint: 1200px;
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  @include fluid(row-gap, 60, 24, 40);
+}
+
+.row {
+  display: flex;
+  gap: rem(80);
+  justify-content: space-between;
+
+  @include bp-till($two-col-breakpoint) {
+    flex-direction: column;
+    row-gap: rem(40);
+  }
+
+  @include m-only {
+    row-gap: rem(24);
+  }
+}
+
+.list {
+  flex: 1 1 0;
+}
+
+.question {
+  line-height: 1.33;
+  @include fluid(font-size, 24px, 18px);
+}
+
+.answer {
+  padding-bottom: rem(16);
+  white-space: pre-line;
+}
+
+.videoWrapper {
+  position: relative;
+  flex-shrink: 0;
+  width: rem(640);
+
+  @include bp-till($two-col-breakpoint) {
+    position: static;
+    width: 100%;
+  }
+}
+
+.video {
+  position: sticky;
+
+  overflow: hidden;
+  display: block;
+
+  aspect-ratio: 640 / 389;
+  width: 100%;
+  border-radius: rem(14);
+
+  object-fit: cover;
+  @include fluid(top, 160);
+
+  @include bp-till($two-col-breakpoint) {
+    position: static;
+  }
+}

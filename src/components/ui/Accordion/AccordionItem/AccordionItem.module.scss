@@ -1,0 +1,76 @@
+@use '../../../../scss/functions' as *;
+@use '../../../../scss/mixins' as *;
+@use '../../../../scss/vars' as v;
+
+.item {
+  border-bottom: 1px solid var(--zinc-200);
+
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.trigger {
+  display: flex;
+  column-gap: rem(16);
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  padding-block: rem(16);
+
+  text-align: left;
+
+  transition: color v.$transition-timing;
+
+  @include hover {
+    color: var(--accent);
+
+    .icon {
+      color: var(--accent);
+    }
+  }
+
+  @include active {
+    color: var(--orange-600);
+
+    .icon {
+      color: var(--orange-600);
+    }
+  }
+}
+
+.triggerOpen {
+  color: var(--accent);
+
+  .icon {
+    color: var(--accent);
+  }
+}
+
+.icon {
+  transform: rotate(90deg);
+  flex-shrink: 0;
+  color: var(--foreground);
+  transition:
+    transform v.$transition-timing,
+    color v.$transition-timing;
+}
+
+.iconOpen {
+  transform: rotate(0deg);
+}
+
+.contentWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows v.$transition-timing;
+}
+
+.contentWrapperOpen {
+  grid-template-rows: 1fr;
+}
+
+.contentInner {
+  overflow: hidden;
+}

@@ -130,6 +130,10 @@ const mainPageQuery = /* GraphQL */ `
             documentId
           }
         }
+        video {
+          url
+          mime
+        }
       }
     }
     reviews_connection(

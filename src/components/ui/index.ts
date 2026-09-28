@@ -1,3 +1,5 @@
+export { Accordion } from './Accordion/Accordion';
+export type { AccordionItemData } from './Accordion/Accordion';
 export { Button } from './Button/Button';
 export { ExpandableHitArea } from './ExpandableHitArea/ExpandableHitArea';
 export { Icon, IconsSprite } from './Icon';
