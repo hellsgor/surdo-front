@@ -23,18 +23,23 @@ type Props = {
 export function Lightbox({ slides, open, onClose }: Props) {
   // Дефолтный noScroll библиотеки ставит на body height:100%+overflow:hidden.
   // В связке с global.scss (html{height:100%}, body{min-height:100%}) это схлопывает
-  // скроллируемую высоту документа до одного экрана и сбрасывает scrollY в 0 —
-  // после закрытия страница оказывается наверху. Блокируем скролл на html вместо
-  // этого, не трогая height: scrollbar-gutter: stable уже держит место под скроллбар.
+  // скроллируемую высоту документа до одного экрана и сбрасывает scrollY в 0.
+  // overflow:hidden на html не блокирует тач-прокрутку (iOS), поэтому фиксируем
+  // body со сдвигом на текущий scrollY и возвращаем позицию при закрытии.
   useEffect(() => {
     if (!open) return;
 
-    const html = document.documentElement;
-    const previousOverflowY = html.style.overflowY;
-    html.style.overflowY = 'hidden';
+    const { body } = document;
+    const scrollY = window.scrollY;
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.width = '100%';
 
     return () => {
-      html.style.overflowY = previousOverflowY;
+      body.style.position = '';
+      body.style.top = '';
+      body.style.width = '';
+      window.scrollTo({ top: scrollY, behavior: 'instant' });
     };
   }, [open]);
 
@@ -45,6 +50,7 @@ export function Lightbox({ slides, open, onClose }: Props) {
       slides={slides}
       plugins={[Captions, Thumbnails]}
       noScroll={{ disabled: true }}
+      controller={{ closeOnBackdropClick: true }}
       thumbnails={{ vignette: false }}
       className={styles.lightbox}
       styles={{

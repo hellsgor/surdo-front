@@ -2,10 +2,11 @@
 
 import { useState } from 'react';
 
-import { DimplesLightbox } from '../DimplesLightbox/DimplesLightbox';
 import { Button } from '@/components/ui';
 import type { Dimple } from '@/types/components/Dimple';
 import type { Link } from '@/types/primitives/Link';
+
+import { DimplesLightbox } from '../DimplesLightbox/DimplesLightbox';
 
 export function AboutButton({
   button,

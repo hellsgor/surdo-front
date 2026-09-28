@@ -1,8 +1,7 @@
 'use client';
 
-import type { Dimple } from '@/types/components/Dimple';
-
 import { Lightbox } from '@/components/core/Lightbox/Lightbox';
+import type { Dimple } from '@/types/components/Dimple';
 
 type Props = {
   dimples: Dimple[];
