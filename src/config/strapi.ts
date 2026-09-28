@@ -13,5 +13,8 @@ export const strapiConfig = {
 export function toAbsoluteUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   if (url.startsWith('http')) return url;
+  // В dev отдаём относительный путь: STRAPI_DEV_URL=localhost недоступен
+  // с других устройств (смартфон по LAN), медиа проксируются через rewrites
+  if (process.env.NODE_ENV !== 'production') return url;
   return strapiConfig.MEDIA_URL + url;
 }
