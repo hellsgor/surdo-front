@@ -38,6 +38,21 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const openerRef = useRef<HTMLButtonElement>(null);
   const isClosing = useRef(false);
+  const scrollY = useRef(0);
+
+  const lockScroll = () => {
+    scrollY.current = window.scrollY;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY.current}px`;
+    document.body.style.width = '100%';
+  };
+
+  const unlockScroll = () => {
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.width = '';
+    window.scrollTo(0, scrollY.current);
+  };
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
@@ -45,7 +60,7 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
       if (e.matches && dialogRef.current?.open) {
         isClosing.current = false;
         dialogRef.current.close();
-        document.body.style.overflow = '';
+        unlockScroll();
       }
     };
     mq.addEventListener('change', handler);
@@ -54,7 +69,7 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
 
   const openMenu = () => {
     isClosing.current = false;
-    document.body.style.overflow = 'hidden';
+    lockScroll();
     const dialog = dialogRef.current;
     if (!dialog) return;
     dialog.showModal();
@@ -70,7 +85,7 @@ export function HeaderClient({ children, mobileMenuNav }: Props) {
       dialog.close();
       dialog.classList.remove(styles.mobileDialogClosing);
       isClosing.current = false;
-      document.body.style.overflow = '';
+      unlockScroll();
       openerRef.current?.blur();
     };
     dialog.addEventListener('animationend', onEnd, { once: true });

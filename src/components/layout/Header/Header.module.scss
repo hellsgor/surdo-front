@@ -199,10 +199,11 @@ a.dropdownLink {
   left: auto;
 
   overflow-y: auto;
+  overscroll-behavior: contain;
 
   width: min(80vw, mvw(320px));
-  height: 100dvh;
-  max-height: 100dvh;
+  height: 100svh;
+  max-height: 100svh;
   margin: 0;
   padding: 0;
   border: none;
