@@ -9,3 +9,9 @@
     scroll-margin-top: 64px;
   }
 }
+
+// Сразу после <main> идёт CtaWidget со своим большим padding-top,
+// поэтому нижний отступ последней секции не нужен
+main > .section:last-child {
+  padding-bottom: 0;
+}
