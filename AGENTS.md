@@ -18,10 +18,10 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **stylelint** (`stylelint-config-recommended-scss` + `stylelint-config-clean-order`) — линт SCSS
 - **modern-normalize** — нормализация стилей
 - **clsx** — условные классы
-- **Solar Icons** (`@solar-icons/react`)
+- **SVG-спрайт** — `Icon` и `IconsSprite` из `@/components/ui`
 - **React Aria Components** — только для сложных интерактивных элементов (аккордеон, модалка)
 - **GraphQL** + **`@graphql-codegen`** — типизированный клиент к Strapi
-- **Strapi v5** — `~/Projects/surdo/surdo-cms`, SSG + вебхук → `revalidatePath`
+- **Strapi v5** — `~/Projects/surdo/surdo-cms`, GraphQL
 
 ## Дизайн
 
@@ -36,7 +36,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 src/
   app/             — App Router (страницы, layout)
   components/
-    layout/        — Container, CtaWidget, Footer (layout-компоненты)
+    core/          — ResponsiveImage, Lightbox
+    layout/        — Header, Container, CtaWidget, Footer, CookieBanner
+    widgets/       — секции страниц (Hero, About, Reviews и другие)
     ui/            — абстрактные переиспользуемые (Button и т.д.)
   config/
     strapi.ts      — URL Strapi, toAbsoluteUrl()
@@ -69,22 +71,26 @@ src/
 
 ```
 <body>
-  ├── <main>        ← {children}
-  ├── <CtaWidget>   ← на каждой странице, вне <main>
-  └── <Footer>
+  ├── <IconsSprite />
+  └── <ModalProvider>
+        ├── <Header />
+        ├── <main>{children}</main>
+        ├── <CtaWidget />
+        ├── <Footer />
+        └── <CookieBanner />
 ```
 
 ## Слой данных
 
 1. Запросы — `src/services/graphql/queries/*.ts` (gql-строки)
 2. Типы — генерируются в `src/services/graphql/generated/graphql.ts` командой `yarn codegen`
-3. Геттеры — `getters/*.ts` вызывают `client()`, возвращают сырые данные
+3. Геттеры — `getters/*.ts` вызывают `client()`, применяют мапперы и возвращают доменные данные
 4. Маперы — `mappers/*.ts` преобразуют сырые данные в доменные типы из `src/types/`
-5. Перезагрузка — Strapi вебхук вызывает `revalidatePath` с тегом `strapi`
+5. Клиент помечает запросы тегом `strapi`. Обработчика вебхука в `src/app` пока нет.
 
 ## Правила
 
-- Иконки: только Solar Icons. Не Heroicons, не Lucide.
+- Используй `Icon` из `@/components/ui`. Новые SVG добавляй в `src/assets/icons/` и запускай `yarn icons`. Файл `src/components/ui/Icon/index.tsx` генерируется автоматически.
 - CTA: только прямые ссылки на Telegram и VK. Форм нет.
 - Только light тема (`color-scheme: light`).
 - Без Tailwind, без HeroUI.
