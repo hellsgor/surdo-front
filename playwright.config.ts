@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-import { cmsURL } from './tests/e2e/fixtures.mjs';
+import { cmsURL, site } from './tests/e2e/support/fixtures.mjs';
 
 const baseURL = 'http://127.0.0.1:3210';
 
@@ -33,7 +33,7 @@ export default defineConfig({
     },
   },
   webServer: [
-    { command: 'node tests/e2e/cms.mjs', url: cmsURL + '/health' },
+    { command: 'node tests/e2e/support/cms.mjs', url: cmsURL + '/health' },
     {
       command: 'next dev --hostname 127.0.0.1 --port 3210',
       url: baseURL,
@@ -41,7 +41,7 @@ export default defineConfig({
       env: {
         STRAPI_DEV_URL: cmsURL,
         GRAPHQL_PATH: '/graphql',
-        SITE_URL: 'http://localhost:3210',
+        SITE_URL: site,
         STRAPI_WEBHOOK_SECRET: 'playwright-only',
       },
     },

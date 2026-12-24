@@ -6,7 +6,7 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     include: ['**/*.test.{ts,tsx}'],
-    setupFiles: ['./tests/setup.ts'],
+    setupFiles: ['./tests/unit/setup.ts'],
     env: {
       STRAPI_DEV_URL: 'http://localhost:1337',
       GRAPHQL_PATH: '/graphql',

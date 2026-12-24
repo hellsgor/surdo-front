@@ -1,3 +1,4 @@
+export const site = 'http://localhost:3210';
 export const cmsURL = 'http://127.0.0.1:4310';
 export const services = [
   ['hearing', 'Нарушение слуха'],
