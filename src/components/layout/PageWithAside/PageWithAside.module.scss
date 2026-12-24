@@ -17,3 +17,14 @@
     row-gap: rem(40);
   }
 }
+
+.aside {
+  @include bp-from(v.$br-laptop) {
+    $top: calc(v.$header-height + rem(24));
+
+    position: sticky;
+    top: $top;
+    overflow-y: auto;
+    max-height: calc(100dvh - $top - rem(24));
+  }
+}

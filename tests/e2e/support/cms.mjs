@@ -112,6 +112,18 @@ createServer(async (req, res) => {
       case '/scenario/single':
         published = services.slice(0, 1);
         break;
+      case '/scenario/sticky-aside':
+        published = [
+          {
+            ...services[0],
+            content: Array(40).fill('Подробное описание занятия.').join('\n\n'),
+            relatedArticles: services
+              .map(({ title, slug }) => ({ label: title, href: '/' + slug }))
+              .concat({ label: 'Последняя статья', href: '/dysarthria' }),
+          },
+          ...services.slice(1),
+        ];
+        break;
       case '/scenario/reset':
         published = services;
         shouldFailGraphQL = true;

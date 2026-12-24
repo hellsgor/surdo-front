@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-import { resetCms } from './support/cms-scenario';
+import { resetCms, setScenario } from './support/cms-scenario';
 
 test.beforeAll(resetCms);
 
@@ -61,4 +61,70 @@ test('Хлебные крошки, Markdown и адаптивная сетка �
   await breadcrumbs.getByRole('link', { name: 'Главная' }).click();
   await expect(page).toHaveURL('/');
   expect(warnings).toEqual([]);
+});
+
+test('Боковая колонка прилипает только рядом с текстом услуги', async ({
+  page,
+  request,
+  browserName,
+}) => {
+  await setScenario(request, 'sticky-aside');
+  try {
+    await page.goto('/hearing');
+    const aside = page.locator('main aside');
+    await expect(aside.getByRole('link')).toHaveCount(7);
+
+    for (const width of [992, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const { top, bottom, stickyTop } = await aside.evaluate((element) => {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return {
+          top: element.getBoundingClientRect().top,
+          bottom: element.parentElement!.getBoundingClientRect().bottom,
+          stickyTop: parseFloat(getComputedStyle(element).top),
+        };
+      });
+      await page.evaluate(
+        (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+        top + 200,
+      );
+      await expect
+        .poll(async () => Math.abs((await aside.boundingBox())!.y - stickyTop))
+        .toBeLessThan(1);
+      await page.evaluate(
+        (y) => window.scrollTo({ top: y, behavior: 'instant' }),
+        bottom - stickyTop + 20,
+      );
+      await expect
+        .poll(async () => (await aside.boundingBox())!.y)
+        .toBeLessThan(stickyTop);
+    }
+
+    for (const width of [991, 375]) {
+      await page.setViewportSize({ width, height: 900 });
+      await expect(aside).toHaveCSS('position', 'static');
+    }
+
+    await page.setViewportSize({ width: 992, height: 320 });
+    await page.locator('main article').evaluate((element) => {
+      const top = window.scrollY + element.getBoundingClientRect().top;
+      window.scrollTo({ top: top + 200, behavior: 'instant' });
+    });
+    const links = aside.getByRole('link');
+    await aside.hover();
+    await page.mouse.wheel(0, 1000);
+    await expect(links.last()).toBeInViewport({ ratio: 0.98 });
+
+    await links.first().focus();
+    for (let index = 1; index < 7; index++) {
+      await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+    }
+    await expect(links.last()).toBeFocused();
+    await expect(links.last()).toBeInViewport();
+    await expect
+      .poll(() => aside.evaluate((element) => element.scrollTop))
+      .toBeGreaterThan(0);
+  } finally {
+    await resetCms({ request });
+  }
 });

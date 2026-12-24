@@ -32,7 +32,7 @@
   top: 0;
   transform: translateY(0);
 
-  height: 64px;
+  height: v.$header-height;
 
   transition: transform v.$transition-timing;
 }

@@ -14,7 +14,7 @@ export function PageWithAside({ children, aside, className }: Props) {
   return (
     <div className={clsx(styles.pageWithAside, className)}>
       <div>{children}</div>
-      {aside && <aside>{aside}</aside>}
+      {aside && <aside className={styles.aside}>{aside}</aside>}
     </div>
   );
 }
