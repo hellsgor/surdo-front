@@ -2,7 +2,18 @@ import { defineConfig } from '@playwright/test';
 
 import { cmsURL, site } from './tests/e2e/support/fixtures.mjs';
 
-const baseURL = 'http://127.0.0.1:3210';
+export const baseURL = 'http://127.0.0.1:3210';
+
+export const cmsServer = {
+  command: 'node tests/e2e/support/cms.mjs',
+  url: cmsURL + '/health',
+};
+
+export const testEnv = {
+  GRAPHQL_PATH: '/graphql',
+  SITE_URL: site,
+  STRAPI_WEBHOOK_SECRET: 'playwright-only',
+};
 
 export default defineConfig({
   testDir: './tests/e2e',
@@ -33,16 +44,15 @@ export default defineConfig({
     },
   },
   webServer: [
-    { command: 'node tests/e2e/support/cms.mjs', url: cmsURL + '/health' },
+    cmsServer,
     {
       command: 'next dev --hostname 127.0.0.1 --port 3210',
       url: baseURL,
       timeout: 120_000,
       env: {
+        ...testEnv,
         STRAPI_DEV_URL: cmsURL,
-        GRAPHQL_PATH: '/graphql',
-        SITE_URL: site,
-        STRAPI_WEBHOOK_SECRET: 'playwright-only',
+        SURDO_TEST_DIST_DIR: 'build/e2e-dev',
       },
     },
   ],

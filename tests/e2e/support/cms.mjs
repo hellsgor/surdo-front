@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { createServer } from 'node:http';
 
-import { services } from './fixtures.mjs';
+import { contactLinks, diplomas, homeFaq, services } from './fixtures.mjs';
 
 const reviews = services.map(({ order }) => ({
   documentId: 'review-' + order,
@@ -52,8 +52,7 @@ function resolve(query, variables) {
         },
         cta: {
           title: { text: 'Записаться' },
-          tgLink: { label: 'Telegram', href: 'https://t.me/' },
-          vkLink: { label: 'VK', href: 'https://vk.com/' },
+          ...contactLinks,
         },
       };
     case 'MainPage':
@@ -64,8 +63,14 @@ function resolve(query, variables) {
             title: { text: 'С какими задачами я работаю' },
             servicePages_connection: { nodes: published.toReversed() },
           },
+          about: {
+            title: { text: 'Обо мне' },
+            button: { label: 'Смотреть дипломы', href: null },
+          },
+          faq: { faqItems_connection: { nodes: [homeFaq] } },
           reviews: { title: { text: 'Отзывы' } },
         },
+        dimples_connection: { nodes: diplomas },
         reviews_connection: { nodes: reviews },
       };
     case 'ServicePages':
@@ -116,7 +121,7 @@ createServer(async (req, res) => {
     }
     return res.end('ok');
   }
-  if (req.url === '/uploads/example.png') {
+  if (req.url?.split('?')[0] === '/uploads/example.png') {
     res.setHeader('Content-Type', 'image/png');
     return res.end(readFileSync('src/app/icon.png'));
   }

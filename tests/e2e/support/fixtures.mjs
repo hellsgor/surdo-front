@@ -1,5 +1,28 @@
 export const site = 'http://localhost:3210';
 export const cmsURL = 'http://127.0.0.1:4310';
+export const contactLinks = {
+  tgLink: { label: 'Telegram', href: 'https://t.me/surdo_test' },
+  vkLink: { label: 'VK', href: 'https://vk.com/surdo_test' },
+};
+
+export const homeFaq = {
+  documentId: 'faq-home',
+  question: 'Где проходят занятия?',
+  answer: 'Занятия проходят онлайн.',
+};
+
+export const diplomas = ['Первый диплом', 'Второй диплом'].map(
+  (title, index) => ({
+    documentId: 'diploma-' + index,
+    Title: title,
+    Sort: index,
+    Image: {
+      desktop: { url: '/uploads/example.png?diploma=' + index },
+      alt: title,
+    },
+  }),
+);
+
 export const services = [
   ['hearing', 'Нарушение слуха'],
   ['cochlear', 'После кохлеарной имплантации'],

@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  distDir: process.env.SURDO_TEST_DIST_DIR ?? '.next',
   reactCompiler: true,
   allowedDevOrigins: ['192.168.68.*'],
   async rewrites() {

@@ -1,6 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-import { resetCms, setScenario } from './support/cms-scenario';
+import {
+  changeCms,
+  resetCms,
+  revalidate,
+  setScenario,
+} from './support/cms-scenario';
 import { services, site } from './support/fixtures.mjs';
 
 test.beforeAll(resetCms);
@@ -9,23 +14,42 @@ test('Вебхук обновляет ссылки и состояние мен�
   page,
   request,
 }) => {
-  expect(
-    (
-      await request.post('/api/revalidate', {
-        headers: { 'x-strapi-webhook-secret': 'wrong' },
-      })
-    ).status(),
-  ).toBe(401);
+  const oldPath = '/hearing';
+  const newPath = '/hearing-loss';
+  const oldUrl = site + oldPath;
+  const newUrl = site + newPath;
+  const readSitemap = async () => (await request.get('/sitemap.xml')).text();
+  const homeCard = (path: string) => page.locator(`#tasks a[href="${path}"]`);
+  const menuLinks = (path: string) => page.locator(`header a[href="${path}"]`);
+
+  await page.goto('/');
+  await expect(homeCard(oldPath)).toHaveCount(1);
+  await expect(menuLinks(oldPath)).toHaveCount(2);
+  expect((await request.get(oldPath)).status()).toBe(200);
+  expect(await readSitemap()).toContain(oldUrl + '</loc>');
+
   try {
-    await setScenario(request, 'renamed');
-    expect((await request.get('/hearing')).status()).toBe(404);
-    await page.goto('/');
-    await expect(page.locator('#tasks a[href="/hearing-loss"]')).toHaveCount(1);
-    await expect(page.locator('header a[href="/hearing-loss"]')).toHaveCount(2);
-    await expect(page.locator('a[href="/hearing"]')).toHaveCount(0);
-    expect(await (await request.get('/sitemap.xml')).text()).toContain(
-      site + '/hearing-loss',
-    );
+    await changeCms(request, 'renamed');
+    const rejected = await request.post('/api/revalidate', {
+      headers: { 'x-strapi-webhook-secret': 'wrong' },
+    });
+    expect(rejected.status()).toBe(401);
+    await page.reload();
+    await expect(homeCard(oldPath)).toHaveCount(1);
+    await expect(menuLinks(oldPath)).toHaveCount(2);
+    expect((await request.get(oldPath)).status()).toBe(200);
+    expect(await readSitemap()).toContain(oldUrl + '</loc>');
+
+    await revalidate(request);
+    expect((await request.get(oldPath)).status()).toBe(404);
+    expect((await request.get(newPath)).status()).toBe(200);
+    await page.reload();
+    await expect(homeCard(newPath)).toHaveCount(1);
+    await expect(menuLinks(newPath)).toHaveCount(2);
+    await expect(page.locator(`a[href="${oldPath}"]`)).toHaveCount(0);
+    const sitemap = await readSitemap();
+    expect(sitemap).toContain(newUrl + '</loc>');
+    expect(sitemap).not.toContain(oldUrl + '</loc>');
     await page.goto('/alalia');
     await expect(
       page.locator('#related-services a[href="/hearing-loss"]'),
