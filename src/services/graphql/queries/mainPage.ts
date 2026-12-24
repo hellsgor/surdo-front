@@ -54,7 +54,7 @@ const mainPageQuery = /* GraphQL */ `
           text
         }
         text
-        servicePages_connection {
+        servicePages_connection(pagination: { limit: 100 }) {
           nodes {
             order
             slug
@@ -119,10 +119,6 @@ const mainPageQuery = /* GraphQL */ `
         }
       }
       faq {
-        title {
-          colored
-          text
-        }
         faqItems_connection {
           nodes {
             question

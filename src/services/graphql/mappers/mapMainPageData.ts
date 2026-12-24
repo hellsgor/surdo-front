@@ -4,6 +4,7 @@ import type { Review } from '@/types/components/Review';
 import type { MainPageQuery } from '../generated/graphql';
 import { mapIcon } from './mapIcon';
 import { mapImage } from './mapImage';
+import { mapServiceCard } from './mapServicePage';
 import { mapVideo } from './mapVideo';
 
 export type MainPageRaw = NonNullable<MainPageQuery['homePage']>;
@@ -56,12 +57,7 @@ export function mapMainPageData(
       title: raw.tasks?.title ?? EMPTY_COLORED_TEXT,
       text: raw.tasks?.text ?? null,
       servicePages:
-        raw.tasks?.servicePages_connection?.nodes.map((node) => ({
-          id: node.documentId,
-          title: node.title ?? null,
-          slug: node.slug ?? null,
-          order: node.order,
-        })) ?? [],
+        raw.tasks?.servicePages_connection?.nodes.flatMap(mapServiceCard) ?? [],
     },
     about: {
       title: raw.about?.title ?? EMPTY_COLORED_TEXT,
@@ -104,7 +100,6 @@ export function mapMainPageData(
         ) ?? [],
     },
     faq: {
-      title: raw.faq?.title ?? EMPTY_COLORED_TEXT,
       faqItems:
         raw.faq?.faqItems_connection?.nodes.map((node) => ({
           id: node.documentId,

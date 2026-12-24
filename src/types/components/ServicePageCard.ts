@@ -1,6 +1,6 @@
 export interface ServicePageCard {
   id: string;
-  title: string | null;
-  slug: string | null;
+  title: string;
+  slug: string;
   order: number;
 }

@@ -47,6 +47,7 @@ export function AccordionItem({
       <div
         id={contentId}
         aria-hidden={!isOpen}
+        inert={!isOpen}
         className={clsx(
           styles.contentWrapper,
           isOpen && styles.contentWrapperOpen,

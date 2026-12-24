@@ -1,14 +1,14 @@
 import { Section } from '@/components/ui/Section/Section';
+import { ServiceCard } from '@/components/ui/ServiceCard/ServiceCard';
 import type { Tasks } from '@/types/widgets/Tasks';
 import { nobr, pretty } from '@/utils/typography';
 
-import { Task } from './Task/Task';
 import styles from './Tasks.module.scss';
 
 type Props = { data: Tasks };
 
 export function Tasks({ data }: Props) {
-  const tasks = data.servicePages.toSorted((a, b) => a.order - b.order);
+  const services = data.servicePages.toSorted((a, b) => a.order - b.order);
 
   return (
     <Section sectionName="tasks" className={styles.section}>
@@ -20,9 +20,9 @@ export function Tasks({ data }: Props) {
           </div>
         </div>
 
-        <div className={styles.tasks}>
-          {tasks.map((task) => (
-            <Task key={task.id} data={task} />
+        <div className={styles.services}>
+          {services.map((service) => (
+            <ServiceCard key={service.id} data={service} mobileLayout="row" />
           ))}
         </div>
       </div>

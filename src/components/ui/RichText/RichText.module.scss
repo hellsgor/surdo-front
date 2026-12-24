@@ -1,9 +1,70 @@
+@use '../../../scss/functions' as *;
 @use '../../../scss/mixins' as *;
+
+.richText,
+.article {
+  a {
+    @include text-link;
+  }
+}
 
 .richText {
   p {
     &:not(:first-child) {
       @include fluid(margin-top, 16);
     }
+  }
+}
+
+.article {
+  overflow-wrap: anywhere;
+
+  > * + * {
+    @include fluid(margin-top, 20, 16);
+  }
+
+  > * + :is(h2, h3, h4, h5, h6) {
+    @include fluid(margin-top, 40, 28);
+  }
+
+  h2 {
+    @include fluid(font-size, 42, 26, 36);
+  }
+
+  h3 {
+    @include fluid(font-size, 34, 24, 30);
+  }
+
+  h4 {
+    @include fluid(font-size, 28, 20, 24);
+  }
+
+  ul,
+  ol {
+    padding-inline-start: 1.5em;
+  }
+
+  li::marker {
+    color: var(--orange-600);
+  }
+
+  li + li,
+  li > :is(ul, ol) {
+    margin-top: 0.4em;
+  }
+
+  blockquote {
+    padding-inline-start: 1em;
+    border-inline-start: rem(3) solid var(--accent);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+    border-radius: rem(14);
+  }
+
+  pre {
+    overflow-x: auto;
   }
 }

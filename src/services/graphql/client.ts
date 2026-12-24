@@ -1,19 +1,22 @@
+import { unstable_cache } from 'next/cache';
+
 import { strapiConfig } from '@/config/strapi';
 
 import { handleGraphQLResponse } from './lib/handleGraphQLResponse';
 
-export async function client<T>(
+async function fetchGraphQL(
+  apiUrl: string,
   query: string,
   variables?: Record<string, unknown>,
-): Promise<T> {
+) {
   try {
-    const response = await fetch(strapiConfig.API_URL, {
+    const response = await fetch(apiUrl, {
       method: 'POST',
+      cache: 'no-store',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({ query, variables }),
-      next: { tags: ['strapi'] },
     });
 
     if (!response.ok) {
@@ -22,9 +25,21 @@ export async function client<T>(
 
     const result = await response.json();
     handleGraphQLResponse(result);
-    return result.data as T;
+    return result.data as unknown;
   } catch (error) {
-    console.error(`GraphQL fetch error [${strapiConfig.API_URL}]:`, error);
+    console.error(`GraphQL fetch error [${apiUrl}]:`, error);
     throw error;
   }
+}
+
+const getCachedGraphQL = unstable_cache(fetchGraphQL, ['strapi-graphql'], {
+  tags: ['strapi'],
+  revalidate: 300,
+});
+
+export async function client<T>(
+  query: string,
+  variables?: Record<string, unknown>,
+): Promise<T> {
+  return (await getCachedGraphQL(strapiConfig.API_URL, query, variables)) as T;
 }

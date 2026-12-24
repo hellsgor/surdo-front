@@ -181,6 +181,27 @@ export type ComponentSharedMetaInput = {
   ogImage: InputMaybe<Scalars['ID']['input']>;
 };
 
+export type ComponentSharedRelatedArticle = {
+  __typename?: 'ComponentSharedRelatedArticle';
+  href: Scalars['String']['output'];
+  id: Scalars['ID']['output'];
+  label: Scalars['String']['output'];
+};
+
+export type ComponentSharedRelatedArticleFiltersInput = {
+  and: InputMaybe<Array<InputMaybe<ComponentSharedRelatedArticleFiltersInput>>>;
+  href: InputMaybe<StringFilterInput>;
+  label: InputMaybe<StringFilterInput>;
+  not: InputMaybe<ComponentSharedRelatedArticleFiltersInput>;
+  or: InputMaybe<Array<InputMaybe<ComponentSharedRelatedArticleFiltersInput>>>;
+};
+
+export type ComponentSharedRelatedArticleInput = {
+  href: InputMaybe<Scalars['String']['input']>;
+  id: InputMaybe<Scalars['ID']['input']>;
+  label: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ComponentWidgetsAbout = {
   __typename?: 'ComponentWidgetsAbout';
   advantages: Maybe<Array<Maybe<ComponentSharedAdvantage>>>;
@@ -212,7 +233,6 @@ export type ComponentWidgetsFaq = {
   faqItems: Array<Maybe<FaqItem>>;
   faqItems_connection: Maybe<FaqItemRelationResponseCollection>;
   id: Scalars['ID']['output'];
-  title: Maybe<ComponentSharedColorizedText>;
   video: UploadFile;
 };
 
@@ -233,7 +253,6 @@ export type ComponentWidgetsFaqFaqItems_ConnectionArgs = {
 export type ComponentWidgetsFaqInput = {
   faqItems: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   id: InputMaybe<Scalars['ID']['input']>;
-  title: InputMaybe<ComponentSharedColorizedTextInput>;
   video: InputMaybe<Scalars['ID']['input']>;
 };
 
@@ -507,7 +526,7 @@ export type FooterInput = {
   publishedAt: InputMaybe<Scalars['DateTime']['input']>;
 };
 
-export type GenericMorph = ComponentSharedAdvantage | ComponentSharedBullet | ComponentSharedColorizedText | ComponentSharedFormatItem | ComponentSharedImage | ComponentSharedLink | ComponentSharedMeta | ComponentWidgetsAbout | ComponentWidgetsFaq | ComponentWidgetsHero | ComponentWidgetsReviews | ComponentWidgetsSlassFormat | ComponentWidgetsTasks | Cta | Dimple | FaqItem | Footer | HomePage | I18NLocale | MenuItem | Review | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | ReviewsTag | ServicePage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
+export type GenericMorph = ComponentSharedAdvantage | ComponentSharedBullet | ComponentSharedColorizedText | ComponentSharedFormatItem | ComponentSharedImage | ComponentSharedLink | ComponentSharedMeta | ComponentSharedRelatedArticle | ComponentWidgetsAbout | ComponentWidgetsFaq | ComponentWidgetsHero | ComponentWidgetsReviews | ComponentWidgetsSlassFormat | ComponentWidgetsTasks | Cta | Dimple | FaqItem | Footer | HomePage | I18NLocale | MenuItem | Review | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | ReviewsTag | ServicePage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
 
 export type HomePage = {
   __typename?: 'HomePage';
@@ -643,10 +662,12 @@ export type MenuItem = {
   createdAt: Maybe<Scalars['DateTime']['output']>;
   documentId: Scalars['ID']['output'];
   isDisabled: Maybe<Scalars['Boolean']['output']>;
+  isServiceLink: Maybe<Scalars['Boolean']['output']>;
   order: Scalars['Int']['output'];
   parent: Maybe<MenuItem>;
   path: Maybe<Scalars['String']['output']>;
   publishedAt: Maybe<Scalars['DateTime']['output']>;
+  servicePage: Maybe<ServicePage>;
   side: Maybe<Enum_Menuitem_Side>;
   title: Scalars['String']['output'];
   updatedAt: Maybe<Scalars['DateTime']['output']>;
@@ -678,12 +699,14 @@ export type MenuItemFiltersInput = {
   createdAt: InputMaybe<DateTimeFilterInput>;
   documentId: InputMaybe<IdFilterInput>;
   isDisabled: InputMaybe<BooleanFilterInput>;
+  isServiceLink: InputMaybe<BooleanFilterInput>;
   not: InputMaybe<MenuItemFiltersInput>;
   or: InputMaybe<Array<InputMaybe<MenuItemFiltersInput>>>;
   order: InputMaybe<IntFilterInput>;
   parent: InputMaybe<MenuItemFiltersInput>;
   path: InputMaybe<StringFilterInput>;
   publishedAt: InputMaybe<DateTimeFilterInput>;
+  servicePage: InputMaybe<ServicePageFiltersInput>;
   side: InputMaybe<StringFilterInput>;
   title: InputMaybe<StringFilterInput>;
   updatedAt: InputMaybe<DateTimeFilterInput>;
@@ -692,10 +715,12 @@ export type MenuItemFiltersInput = {
 export type MenuItemInput = {
   children: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   isDisabled: InputMaybe<Scalars['Boolean']['input']>;
+  isServiceLink: InputMaybe<Scalars['Boolean']['input']>;
   order: InputMaybe<Scalars['Int']['input']>;
   parent: InputMaybe<Scalars['ID']['input']>;
   path: InputMaybe<Scalars['String']['input']>;
   publishedAt: InputMaybe<Scalars['DateTime']['input']>;
+  servicePage: InputMaybe<Scalars['ID']['input']>;
   side: InputMaybe<Enum_Menuitem_Side>;
   title: InputMaybe<Scalars['String']['input']>;
 };
@@ -1541,15 +1566,16 @@ export type ReviewsTagRelationResponseCollection = {
 
 export type ServicePage = {
   __typename?: 'ServicePage';
+  allowIndexing: Maybe<Scalars['Boolean']['output']>;
   content: Maybe<Scalars['String']['output']>;
   createdAt: Maybe<Scalars['DateTime']['output']>;
   documentId: Scalars['ID']['output'];
-  faqTitle: Scalars['String']['output'];
   faq_items: Array<Maybe<FaqItem>>;
   faq_items_connection: Maybe<FaqItemRelationResponseCollection>;
   metaData: Maybe<ComponentSharedMeta>;
   order: Scalars['Int']['output'];
   publishedAt: Maybe<Scalars['DateTime']['output']>;
+  relatedArticles: Maybe<Array<Maybe<ComponentSharedRelatedArticle>>>;
   slug: Maybe<Scalars['String']['output']>;
   title: Maybe<Scalars['String']['output']>;
   updatedAt: Maybe<Scalars['DateTime']['output']>;
@@ -1569,6 +1595,13 @@ export type ServicePageFaq_Items_ConnectionArgs = {
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
+
+export type ServicePageRelatedArticlesArgs = {
+  filters: InputMaybe<ComponentSharedRelatedArticleFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type ServicePageEntityResponseCollection = {
   __typename?: 'ServicePageEntityResponseCollection';
   nodes: Array<ServicePage>;
@@ -1576,29 +1609,31 @@ export type ServicePageEntityResponseCollection = {
 };
 
 export type ServicePageFiltersInput = {
+  allowIndexing: InputMaybe<BooleanFilterInput>;
   and: InputMaybe<Array<InputMaybe<ServicePageFiltersInput>>>;
   content: InputMaybe<StringFilterInput>;
   createdAt: InputMaybe<DateTimeFilterInput>;
   documentId: InputMaybe<IdFilterInput>;
-  faqTitle: InputMaybe<StringFilterInput>;
   faq_items: InputMaybe<FaqItemFiltersInput>;
   metaData: InputMaybe<ComponentSharedMetaFiltersInput>;
   not: InputMaybe<ServicePageFiltersInput>;
   or: InputMaybe<Array<InputMaybe<ServicePageFiltersInput>>>;
   order: InputMaybe<IntFilterInput>;
   publishedAt: InputMaybe<DateTimeFilterInput>;
+  relatedArticles: InputMaybe<ComponentSharedRelatedArticleFiltersInput>;
   slug: InputMaybe<StringFilterInput>;
   title: InputMaybe<StringFilterInput>;
   updatedAt: InputMaybe<DateTimeFilterInput>;
 };
 
 export type ServicePageInput = {
+  allowIndexing: InputMaybe<Scalars['Boolean']['input']>;
   content: InputMaybe<Scalars['String']['input']>;
-  faqTitle: InputMaybe<Scalars['String']['input']>;
   faq_items: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
   metaData: InputMaybe<ComponentSharedMetaInput>;
   order: InputMaybe<Scalars['Int']['input']>;
   publishedAt: InputMaybe<Scalars['DateTime']['input']>;
+  relatedArticles: InputMaybe<Array<InputMaybe<ComponentSharedRelatedArticleInput>>>;
   slug: InputMaybe<Scalars['String']['input']>;
   title: InputMaybe<Scalars['String']['input']>;
 };
@@ -1907,9 +1942,23 @@ export type GlobalDataQueryVariables = Exact<{
 }>;
 
 
-export type GlobalDataQuery = { __typename?: 'Query', menuItems_connection: { __typename?: 'MenuItemEntityResponseCollection', nodes: Array<{ __typename?: 'MenuItem', title: string, order: number, side: Enum_Menuitem_Side | null, path: string | null, isDisabled: boolean | null, children: Array<{ __typename?: 'MenuItem', path: string | null, title: string, isDisabled: boolean | null } | null> }> } | null, cta: { __typename?: 'Cta', text: string, image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null }, tgLink: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, vkLink: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null } | null, footer: { __typename?: 'Footer', copyRight: string | null, privacy: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, createdByWhom: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null } | null };
+export type GlobalDataQuery = { __typename?: 'Query', menuItems_connection: { __typename?: 'MenuItemEntityResponseCollection', nodes: Array<{ __typename?: 'MenuItem', title: string, order: number, side: Enum_Menuitem_Side | null, path: string | null, isDisabled: boolean | null, isServiceLink: boolean | null, servicePage: { __typename?: 'ServicePage', documentId: string, slug: string | null, title: string | null, publishedAt: any | null } | null, children: Array<{ __typename?: 'MenuItem', path: string | null, title: string, isDisabled: boolean | null, isServiceLink: boolean | null, servicePage: { __typename?: 'ServicePage', documentId: string, slug: string | null, title: string | null, publishedAt: any | null } | null } | null> }> } | null, cta: { __typename?: 'Cta', text: string, image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null }, tgLink: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, vkLink: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null } | null, footer: { __typename?: 'Footer', copyRight: string | null, privacy: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, createdByWhom: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null } | null };
 
 export type MainPageQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type MainPageQuery = { __typename?: 'Query', dimples_connection: { __typename?: 'DimpleEntityResponseCollection', nodes: Array<{ __typename?: 'Dimple', documentId: string, Title: string | null, Sort: number, Image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null } | null }> } | null, homePage: { __typename?: 'HomePage', hero: { __typename?: 'ComponentWidgetsHero', bullets: Array<{ __typename?: 'ComponentSharedBullet', text: string | null, id: string } | null> | null, image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null } | null, primaryButton: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, secondaryButton: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, title: { __typename?: 'ComponentSharedColorizedText', text: string | null, colored: string | null } | null } | null, tasks: { __typename?: 'ComponentWidgetsTasks', text: string | null, title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, servicePages_connection: { __typename?: 'ServicePageRelationResponseCollection', nodes: Array<{ __typename?: 'ServicePage', order: number, slug: string | null, title: string | null, documentId: string }> } | null } | null, about: { __typename?: 'ComponentWidgetsAbout', topText: string | null, bottomText: string | null, title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, button: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, advantages: Array<{ __typename?: 'ComponentSharedAdvantage', id: string, label: string | null, value: string | null, image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null } | null } | null> | null } | null, reviews: { __typename?: 'ComponentWidgetsReviews', title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, profi: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null } | null, classesFormat: { __typename?: 'ComponentWidgetsSlassFormat', title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, items: Array<{ __typename?: 'ComponentSharedFormatItem', id: string, description: string, title: string, icon: { __typename?: 'UploadFile', url: string, alternativeText: string | null } } | null> | null } | null, faq: { __typename?: 'ComponentWidgetsFaq', title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, faqItems_connection: { __typename?: 'FaqItemRelationResponseCollection', nodes: Array<{ __typename?: 'FaqItem', question: string, answer: string, documentId: string }> } | null, video: { __typename?: 'UploadFile', url: string, mime: string } } | null } | null, reviews_connection: { __typename?: 'ReviewEntityResponseCollection', nodes: Array<{ __typename?: 'Review', age: number | null, documentId: string, name: string, order: number, showOnMainPage: boolean | null, text: string | null, reviewsTags_connection: { __typename?: 'ReviewsTagRelationResponseCollection', nodes: Array<{ __typename?: 'ReviewsTag', documentId: string, text: string, value: string }> } | null }> } | null };
+export type MainPageQuery = { __typename?: 'Query', dimples_connection: { __typename?: 'DimpleEntityResponseCollection', nodes: Array<{ __typename?: 'Dimple', documentId: string, Title: string | null, Sort: number, Image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null } | null }> } | null, homePage: { __typename?: 'HomePage', hero: { __typename?: 'ComponentWidgetsHero', bullets: Array<{ __typename?: 'ComponentSharedBullet', text: string | null, id: string } | null> | null, image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null } | null, primaryButton: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, secondaryButton: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, title: { __typename?: 'ComponentSharedColorizedText', text: string | null, colored: string | null } | null } | null, tasks: { __typename?: 'ComponentWidgetsTasks', text: string | null, title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, servicePages_connection: { __typename?: 'ServicePageRelationResponseCollection', nodes: Array<{ __typename?: 'ServicePage', order: number, slug: string | null, title: string | null, documentId: string }> } | null } | null, about: { __typename?: 'ComponentWidgetsAbout', topText: string | null, bottomText: string | null, title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, button: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null, advantages: Array<{ __typename?: 'ComponentSharedAdvantage', id: string, label: string | null, value: string | null, image: { __typename?: 'ComponentSharedImage', alt: string | null, desktop: { __typename?: 'UploadFile', url: string } | null, mobile: { __typename?: 'UploadFile', url: string } | null } | null } | null> | null } | null, reviews: { __typename?: 'ComponentWidgetsReviews', title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, profi: { __typename?: 'ComponentSharedLink', href: string | null, label: string, leftText: string | null, rightText: string | null } | null } | null, classesFormat: { __typename?: 'ComponentWidgetsSlassFormat', title: { __typename?: 'ComponentSharedColorizedText', colored: string | null, text: string | null } | null, items: Array<{ __typename?: 'ComponentSharedFormatItem', id: string, description: string, title: string, icon: { __typename?: 'UploadFile', url: string, alternativeText: string | null } } | null> | null } | null, faq: { __typename?: 'ComponentWidgetsFaq', faqItems_connection: { __typename?: 'FaqItemRelationResponseCollection', nodes: Array<{ __typename?: 'FaqItem', question: string, answer: string, documentId: string }> } | null, video: { __typename?: 'UploadFile', url: string, mime: string } } | null } | null, reviews_connection: { __typename?: 'ReviewEntityResponseCollection', nodes: Array<{ __typename?: 'Review', age: number | null, documentId: string, name: string, order: number, showOnMainPage: boolean | null, text: string | null, reviewsTags_connection: { __typename?: 'ReviewsTagRelationResponseCollection', nodes: Array<{ __typename?: 'ReviewsTag', documentId: string, text: string, value: string }> } | null }> } | null };
+
+export type ServicePageQueryVariables = Exact<{
+  slug: Scalars['String']['input'];
+}>;
+
+
+export type ServicePageQuery = { __typename?: 'Query', servicePages_connection: { __typename?: 'ServicePageEntityResponseCollection', nodes: Array<{ __typename?: 'ServicePage', documentId: string, title: string | null, slug: string | null, content: string | null, allowIndexing: boolean | null, faq_items_connection: { __typename?: 'FaqItemRelationResponseCollection', nodes: Array<{ __typename?: 'FaqItem', documentId: string, question: string, answer: string }> } | null, metaData: { __typename?: 'ComponentSharedMeta', documentTitle: string | null, documentDescription: string | null, ogImage: { __typename?: 'UploadFile', url: string } | null } | null, relatedArticles: Array<{ __typename?: 'ComponentSharedRelatedArticle', label: string, href: string } | null> | null }> } | null };
+
+export type ServicePagesQueryVariables = Exact<{
+  page: Scalars['Int']['input'];
+}>;
+
+
+export type ServicePagesQuery = { __typename?: 'Query', servicePages_connection: { __typename?: 'ServicePageEntityResponseCollection', nodes: Array<{ __typename?: 'ServicePage', documentId: string, title: string | null, slug: string | null, order: number, allowIndexing: boolean | null }>, pageInfo: { __typename?: 'Pagination', pageCount: number } } | null };

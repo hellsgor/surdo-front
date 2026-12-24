@@ -1,0 +1,11 @@
+@use '../../../scss/mixins' as *;
+
+.serviceContent {
+  @include fluid(padding-top, 40, 24, 32);
+
+  h1 {
+    overflow-wrap: anywhere;
+    @include fluid(margin-top, 32, 24, 24);
+    @include fluid(margin-bottom, 60, 32, 40);
+  }
+}

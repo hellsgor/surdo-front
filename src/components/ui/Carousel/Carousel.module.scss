@@ -1,9 +1,85 @@
-@use '../../../../../scss/functions' as *;
-@use '../../../../../scss/mixins' as *;
+@use '../../../scss/functions' as *;
+@use '../../../scss/mixins' as *;
+@use '../../../scss/vars' as v;
 
-.carousel {
+.header {
   position: relative;
 
+  display: flex;
+  align-items: center;
+
+  min-height: rem(56);
+  padding-right: rem(64);
+  @include fluid(margin-bottom, 60, 24, 40);
+}
+
+.nextHitArea {
+  right: calc(-1 * var(--hit-extend, 0px));
+  padding-right: var(--hit-extend, 0px);
+
+  @include hover {
+    .nextButton {
+      background-color: var(--orange-600);
+    }
+  }
+
+  @include active {
+    .nextButton {
+      background-color: var(--orange-700);
+    }
+  }
+}
+
+.grid {
+  --half-gap: #{rem(16)};
+
+  margin-block: rem(-24);
+  margin-inline: calc(-1 * var(--half-gap));
+  padding-block: rem(24);
+
+  @include d-only {
+    overflow: visible;
+  }
+
+  @include tab-only {
+    --half-gap: #{tvw(12)};
+  }
+
+  @include m-only {
+    --half-gap: #{rem(8)};
+  }
+
+  :global(.swiper-slide) {
+    // Swiper сравнивает сумму дробных ширин с округлённым clientWidth.
+    // Запас в один пиксель на весь ряд исключает ложную видимость соседнего слайда.
+    width: calc((100% + #{rem(1)}) / 4);
+    height: auto;
+    padding-inline: var(--half-gap);
+
+    @include tab-only {
+      width: calc((100% + #{rem(1)}) / 3);
+    }
+
+    @include bp-between(v.$br-tab, v.$br-laptop) {
+      width: calc((100% + #{rem(1)}) / 2);
+    }
+
+    @include m-only {
+      width: calc(100% / 1.15);
+    }
+  }
+}
+
+.pagination:global(.swiper-pagination) {
+  position: static;
+  @include fluid(margin-top, 40, 24);
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.overlay {
   // .pagination спозиционирована absolute и не занимает места в потоке (см. её
   // комментарий) — без запаса следующая секция наезжает на точки. На desktop
   // (≥1440) padding-bottom секции сам по себе даёт достаточный зазор, а на
@@ -17,7 +93,7 @@
   }
 }
 
-.reviewsCarousel {
+.wide {
   overflow: visible;
   // По своей ширине Swiper решает, сколько слайдов держать справа от активного. Карточки
   // видны до самого края экрана, поэтому дотягиваем ширину туда же: иначе Swiper считает,
@@ -42,7 +118,9 @@
   }
 }
 
-.pagination {
+.overlay .pagination:global(.swiper-pagination) {
+  position: absolute;
+  margin-top: 0;
   padding-top: rem(40);
 
   // Дефолт Swiper держит блок точек на bottom, растущим вверх — с paddingTop он полез
@@ -55,10 +133,11 @@
   }
 }
 
-.nextHitArea {
+.overlay .nextHitArea {
   z-index: 5;
   right: calc(-1 * var(--hit-extend, 0px));
   width: calc(#{rem(56)} + #{rem(16)} + var(--hit-extend, 0px));
+  padding-right: 0;
 
   @include m-only {
     top: 50%;
@@ -71,18 +150,14 @@
   }
 }
 
-.nextButtonCircle {
+.overlay .nextButton {
   margin-right: var(--hit-extend, 0px);
 
   @include m-only {
     margin-right: 0;
   }
+}
 
-  .nextHitArea:hover & {
-    background-color: var(--orange-600);
-  }
-
-  .nextHitArea:active & {
-    background-color: var(--orange-700);
-  }
+.carousel {
+  position: relative;
 }

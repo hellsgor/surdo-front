@@ -21,7 +21,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **SVG-спрайт** — `Icon` и `IconsSprite` из `@/components/ui`
 - **React Aria Components** — только для сложных интерактивных элементов (аккордеон, модалка)
 - **GraphQL** + **`@graphql-codegen`** — типизированный клиент к Strapi
-- **Strapi v5** — `~/Projects/surdo/surdo-cms`, GraphQL
+- **Strapi v5** — соседний репозиторий `../surdo_cms`, GraphQL
+
+Инструкция по запуску и работе со страницами услуг находится в [README.md](README.md).
 
 ## Дизайн
 
@@ -34,7 +36,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ```
 src/
-  app/             — App Router (страницы, layout)
+  app/             — App Router (главная, [slug], layout, API)
   components/
     core/          — ResponsiveImage, Lightbox
     layout/        — Header, Container, CtaWidget, Footer, CookieBanner
@@ -56,7 +58,7 @@ src/
       getters/     — async fetch-функции (getGlobalData, getMainPageData…)
       mappers/     — raw GraphQL → доменные типы
       lib/         — handleGraphQLResponse и вспомогательные
-      client.ts    — fetch-обёртка с next: { tags: ['strapi'] }
+      client.ts    — GraphQL-клиент с кешем успешных ответов
   types/
     primitives/    — Image, Icon, Link, Tag, ColoredText, Bullet
     components/    — Advantage, FaqItem, MenuItem, Review…
@@ -86,7 +88,7 @@ src/
 2. Типы — генерируются в `src/services/graphql/generated/graphql.ts` командой `yarn codegen`
 3. Геттеры — `getters/*.ts` вызывают `client()`, применяют мапперы и возвращают доменные данные
 4. Маперы — `mappers/*.ts` преобразуют сырые данные в доменные типы из `src/types/`
-5. Клиент помечает запросы тегом `strapi`. Обработчика вебхука в `src/app` пока нет.
+5. Клиент кеширует проверенные ответы на пять минут с тегом `strapi`. Вебхук `POST /api/revalidate` проверяет серверный секрет и обновляет кеш данных, страниц и sitemap.
 
 ## Правила
 

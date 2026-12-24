@@ -116,12 +116,8 @@
 }
 
 .ghost-orange {
-  color: var(--accent);
   background-color: transparent;
-
-  @include hover {
-    color: var(--orange-600);
-  }
+  @include text-link(var(--accent), var(--orange-600), var(--orange-700));
 }
 
 .secondary {

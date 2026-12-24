@@ -1,0 +1,11 @@
+.section {
+  overflow-x: clip;
+}
+
+.section .card {
+  height: 100%;
+
+  > a {
+    min-height: 100%;
+  }
+}

@@ -1,0 +1,23 @@
+@use '../../../scss/functions' as *;
+@use '../../../scss/mixins' as *;
+
+.breadcrumbs {
+  overflow-wrap: anywhere;
+  @include fluid(font-size, 16, 14);
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: rem(10);
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: rem(10);
+  }
+
+  a {
+    @include text-link;
+  }
+}

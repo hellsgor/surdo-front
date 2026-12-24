@@ -1,5 +1,5 @@
 /** @type {import('@commitlint/types').UserConfig} */
-export default {
+const config = {
   parserPreset: {
     parserOpts: {
       headerPattern: /^(\w+)\[([^\]]+)\]: (.+)$/,
@@ -30,3 +30,5 @@ export default {
     'header-max-length': [2, 'always', 72],
   },
 };
+
+export default config;
