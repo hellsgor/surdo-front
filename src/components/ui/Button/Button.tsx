@@ -70,7 +70,7 @@ export function Button({
     );
   } else {
     const { href, ...rest } = props as AsLink;
-    const isAnchor = href.startsWith('#');
+    const isAnchor = href.startsWith('#') || href.startsWith('/#');
     const isExternal =
       href.startsWith('http://') || href.startsWith('https://');
     buttonEl = isAnchor ? (

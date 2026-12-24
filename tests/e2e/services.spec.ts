@@ -19,6 +19,21 @@ test.beforeAll(async ({ request }) => {
   await setScenario(request, 'reset');
 });
 
+test('Ссылки в хедере заменяют якорь при переходе между секциями', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Основная навигация' });
+  await nav.getByRole('link', { name: 'Обо мне' }).click();
+  await expect(page).toHaveURL('/#about');
+  await expect(page.locator('#about')).toBeInViewport();
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await nav.getByRole('link', { name: 'Контакты' }).click();
+  await expect(page).toHaveURL('/#contacts');
+  await expect(page.locator('#contacts')).toBeInViewport();
+});
+
 test('Главная сохраняет карточки услуг, порядок, волну, hover и отзывы', async ({
   page,
   browserName,

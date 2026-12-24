@@ -21,6 +21,20 @@ function resolve(query, variables) {
         menuItems_connection: {
           nodes: [
             {
+              title: 'Обо мне',
+              path: '/#about',
+              side: 'right',
+              order: 2,
+              children: [],
+            },
+            {
+              title: 'Контакты',
+              path: '/#contacts',
+              side: 'right',
+              order: 3,
+              children: [],
+            },
+            {
               title: 'Услуги',
               path: '/#tasks',
               side: 'left',
