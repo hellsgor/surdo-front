@@ -1,0 +1,28 @@
+@use '../../../../../scss/functions' as *;
+@use '../../../../../scss/mixins' as *;
+
+.relatedArticles {
+  overflow-wrap: anywhere;
+
+  h2 {
+    @include fluid(font-size, 36, 24, 28);
+    @include fluid(margin-bottom, 24, 16, 16);
+  }
+
+  li + li {
+    border-top: rem(1) solid var(--zinc-200);
+  }
+
+  a {
+    display: flex;
+    gap: rem(12);
+    padding-block: rem(12);
+    @include text-link(var(--foreground), var(--orange-600), var(--orange-700));
+  }
+
+  svg {
+    flex: none;
+    margin-top: 0.15em;
+    color: var(--accent);
+  }
+}

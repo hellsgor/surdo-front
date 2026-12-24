@@ -1,4 +1,4 @@
-import { RichText } from '@/components/ui';
+import { RichText } from '@/components/ui/RichText/RichText';
 import { Section } from '@/components/ui/Section/Section';
 import type { Dimple } from '@/types/components/Dimple';
 import type { About } from '@/types/widgets/About';

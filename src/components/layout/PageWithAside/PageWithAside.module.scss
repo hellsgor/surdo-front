@@ -1,0 +1,19 @@
+@use '../../../scss/functions' as *;
+@use '../../../scss/mixins' as *;
+@use '../../../scss/vars' as v;
+
+.pageWithAside {
+  display: grid;
+  grid-template-columns: minmax(0, rem(800)) minmax(0, 1fr);
+  align-items: start;
+  @include fluid(column-gap, 80, 0, 40);
+
+  @include bp-between(v.$br-laptop, v.$br-desk) {
+    grid-template-columns: minmax(0, min(65%, rem(800))) minmax(0, 1fr);
+  }
+
+  @include bp-till(v.$br-laptop) {
+    grid-template-columns: minmax(0, rem(800));
+    row-gap: rem(40);
+  }
+}

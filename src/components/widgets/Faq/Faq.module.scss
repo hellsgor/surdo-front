@@ -11,6 +11,10 @@ $two-col-breakpoint: 1200px;
   @include fluid(row-gap, 60, 24, 40);
 }
 
+.title {
+  color: var(--accent);
+}
+
 .row {
   display: flex;
   gap: rem(80);

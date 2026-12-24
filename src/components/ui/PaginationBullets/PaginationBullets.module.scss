@@ -1,7 +1,8 @@
 @use '../../../scss/functions' as *;
 @use '../../../scss/mixins' as *;
 
-:global(.swiper-pagination-clickable .swiper-pagination-bullet) {
+.bullets:global(.swiper-pagination-clickable)
+  :global(.swiper-pagination-bullet) {
   --swiper-pagination-bullet-size: #{rem(8)};
   --swiper-pagination-bullet-horizontal-gap: #{rem(4)};
 
@@ -19,7 +20,8 @@
   }
 }
 
-:global(.swiper-pagination-clickable .swiper-pagination-bullet-active) {
+.bullets:global(.swiper-pagination-clickable)
+  :global(.swiper-pagination-bullet-active) {
   pointer-events: none;
   cursor: default;
   border-color: var(--accent);

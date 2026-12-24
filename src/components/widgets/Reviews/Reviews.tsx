@@ -1,11 +1,12 @@
 import clsx from 'clsx';
 
-import { Button, RichText, Section } from '@/components/ui';
+import { Button, Carousel, Section } from '@/components/ui';
+import { RichText } from '@/components/ui/RichText/RichText';
 import type { Reviews } from '@/types/widgets/Reviews';
 import { pretty } from '@/utils/typography';
 
 import styles from './Reviews.module.scss';
-import { ReviewsCarousel } from './components/ReviewsCarousel/ReviewsCarousel';
+import { Review } from './components/Review/Review';
 
 type Props = {
   className?: string;
@@ -13,12 +14,20 @@ type Props = {
 };
 
 export function Reviews({ data: { title, profi, items }, className }: Props) {
-  // markdown рендерится здесь, на сервере: react-markdown не должен попадать
-  // в клиентский бандл ReviewsCarousel/Review
-  const preparedItems = items.map((review) => ({
-    review,
-    content: review.text ? <RichText>{review.text}</RichText> : null,
-  }));
+  const slides = items
+    .filter((review) => review.showOnMainPage)
+    .toSorted((a, b) => a.order - b.order)
+    .map((review) => ({
+      id: review.id,
+      content: (
+        <Review
+          key={review.id}
+          review={review}
+          content={review.text ? <RichText>{review.text}</RichText> : null}
+          className={styles.review}
+        />
+      ),
+    }));
 
   return (
     <Section sectionName="reviews" className={clsx(styles.section, className)}>
@@ -29,9 +38,11 @@ export function Reviews({ data: { title, profi, items }, className }: Props) {
             {profi.label}
           </Button>
         </header>
-        <ReviewsCarousel
-          items={preparedItems}
-          reviewClassName={styles.review}
+        <Carousel
+          items={slides}
+          layout="wide"
+          nextLabel="Следующий отзыв"
+          paginationLabel="Перейти к отзыву {{index}}"
         />
       </div>
     </Section>

@@ -1,10 +1,12 @@
 export { Accordion } from './Accordion/Accordion';
 export type { AccordionItemData } from './Accordion/Accordion';
+export { Breadcrumbs } from './Breadcrumbs/Breadcrumbs';
 export { Button } from './Button/Button';
+export { Carousel } from './Carousel/Carousel';
 export { ExpandableHitArea } from './ExpandableHitArea/ExpandableHitArea';
 export { Icon, IconsSprite } from './Icon';
 export type { IconName } from './Icon';
 export { Modal } from './Modal/Modal';
 export { ModalProvider, useModal } from './Modal/ModalContext';
-export { RichText } from './RichText/RichText';
 export { Section } from './Section/Section';
+export { ServiceCard } from './ServiceCard/ServiceCard';

@@ -19,6 +19,29 @@
   }
 }
 
+@mixin text-link(
+  $color: var(--orange-600),
+  $hover-color: var(--orange-700),
+  $active-color: var(--orange-800)
+) {
+  color: $color;
+  text-decoration: none;
+  transition: color v.$transition-timing;
+
+  &:focus-visible {
+    outline: rem(2) solid var(--accent);
+    outline-offset: rem(3);
+  }
+
+  @include hover {
+    color: $hover-color;
+  }
+
+  &:active {
+    color: $active-color;
+  }
+}
+
 @mixin bp-from($type) {
   @media (min-width: $type) {
     @content;

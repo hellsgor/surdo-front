@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# surdo-front
 
-## Getting Started
+Фронтенд сайта Полины Сторчевой на Next.js. Контент хранится в Strapi в соседнем репозитории `../surdo_cms`.
 
-First, run the development server:
+## Локальный запуск
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Установите зависимости командой `yarn install` и запустите Strapi на порту 1337. Задайте `STRAPI_DEV_URL=http://localhost:1337` и `GRAPHQL_PATH=/graphql` в локальном окружении фронтенда. Запустите `yarn dev` и откройте [главную страницу](http://localhost:3000).
+
+## Страницы услуг
+
+### Работа в Strapi
+
+1. Откройте в Content Manager коллекцию ServicePages. Заполните название, уникальный slug без слешей и порядок. Меньшее значение order ставит карточку раньше. Затем опубликуйте запись.
+2. В content используйте Markdown. Начинайте разделы с H2. Вставляйте изображения через медиатеку и заполняйте альтернативный текст в квадратных скобках.
+3. Добавьте статьи через relatedArticles. Для каждой задайте label и href (внутренний путь от корня или полный HTTP(S)-адрес). Их порядок сохранится. Пустой список скрывает боковую колонку.
+4. В metaData задайте готовый documentTitle, documentDescription и при необходимости ogImage. Включайте allowIndexing только для готовой страницы. При выключенном флаге страница доступна по ссылке и исключена из sitemap.
+5. Для ссылки в Menu задайте заголовок, расположение, родителя, включите isServiceLink и выберите servicePage. У обычных ссылок оставьте флаг выключенным и используйте path. При смене slug меню обновится автоматически. После удаления услуги удалите пункт либо привяжите новую услугу.
+6. В блоке Tasks главной сохраните нужную подборку услуг. В «Других услугах» автоматически показываются все остальные опубликованные записи.
+
+После смены slug старый адрес возвращает 404. Обновите вручную ссылки в Markdown и relatedArticles, если они указывают на старый адрес.
+
+### Настройка
+
+Порядок совместимой выкладки описан в README репозитория CMS. Промежуточная версия Strapi сохраняет прежние поля заголовка FAQ до переключения фронтенда.
+
+После резервного копирования БД и синхронизации схемы Strapi выполните в репозитории CMS команду `node database/migrations/link-service-menu.cjs`. Она привяжет существующие пункты по опубликованному адресу услуги или по адресу черновика, если опубликованной версии нет. Проверьте список несовпавших ссылок и доступ к опубликованным услугам через публичный GraphQL.
+
+Для локальной проверки задайте на фронтенде следующие переменные в окружении и при сборке, и при запуске.
+
+```dotenv
+SITE_URL=http://localhost:3000
+STRAPI_DEV_URL=http://localhost:1337
+STRAPI_PROD_URL=http://localhost:1337
+GRAPHQL_PATH=/graphql
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+SITE_URL задаёт публичный адрес фронтенда с протоколом. Для production нужен фактический адрес сайта. STRAPI_PROD_URL служит источником данных и медиа при сборке и запуске production-версии. Codegen обращается к http://localhost:1337/graphql.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Задайте в серверном окружении Next.js случайный STRAPI_WEBHOOK_SECRET. В Settings → Webhooks локальной Strapi создайте вебхук на `http://127.0.0.1:3000/api/revalidate`. В другом окружении используйте доступный из CMS адрес фронтенда. Передавайте тот же секрет в заголовке `x-strapi-webhook-secret`. Не включайте секрет в URL, клиентские переменные или Git.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Включите события entry.create, entry.update, entry.publish, entry.unpublish и entry.delete, включая изменения меню. Обработчик принимает POST, сбрасывает кеш Strapi и помечает страницы и sitemap для обновления при следующем запросе. При неверном секрете ожидается 401, при отсутствии серверной настройки — 503.
 
-## Learn More
+Успешные ответы GraphQL кешируются на пять минут. Вебхук позволяет обновить их раньше после изменения контента.
 
-To learn more about Next.js, take a look at the following resources:
+### Проверка
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `yarn test` запускает компонентные тесты. Для разработки есть `yarn test:watch`.
+- Для браузерных проверок установите браузеры через `yarn playwright install`. Запустите `yarn test:e2e` со свободными портами 3210 и 4310 и остановленным Next dev этого проекта. Тесты используют отдельный источник данных.
+- Для проверки реальной интеграции запустите локальную CMS, затем `yarn build` и `yarn start` с приведёнными выше переменными. Создайте временную услугу и связанный пункт меню. Проверьте публикацию, изменение текста и slug, снятие с публикации, повторную публикацию и удаление. После каждого события проверьте страницу, старый адрес, меню, другие услуги и /sitemap.xml без пересборки. Удалите тестовые записи.
